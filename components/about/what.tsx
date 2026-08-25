@@ -14,7 +14,7 @@ export default function What() {
       />
       <div className="relative flex min-h-screen items-center justify-center px-4 py-20 sm:px-6 md:px-8">
         <div className="flex max-w-3xl flex-col items-center text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.3em] text-muted-foreground">
             What is KAUX
           </p>
           <h2 className="mt-3 text-3xl font-bold leading-[1.1] text-primary sm:mt-4 sm:text-4xl md:text-5xl lg:text-6xl">

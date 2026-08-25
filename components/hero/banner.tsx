@@ -18,7 +18,7 @@ export default function Banner() {
         <div className="relative flex flex-col h-screen w-full items-center justify-between">
             {/** top */}
             <div className="flex max-w-4xl flex-col items-center px-4 pt-28 text-center sm:pt-32 md:pt-36 lg:pt-40">
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-muted-foreground">
                     Pure Value · Pure Trust
                 </p>
                 <h1 className="mt-3 text-4xl font-bold leading-[1.08] text-primary sm:mt-4 sm:text-5xl md:text-6xl lg:text-7xl">
