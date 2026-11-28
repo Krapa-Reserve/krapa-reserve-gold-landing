@@ -1,36 +1,21 @@
+/* eslint-disable @next/next/no-img-element */
 export default function What() {
   return (
-    <div className="relative w-full">
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: "url('/vault.png')",
-        }}
-        aria-hidden
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/25 to-background/80"
-        aria-hidden
-      />
-      <div className="relative flex min-h-screen items-center justify-center px-4 py-20 sm:px-6 md:px-8">
-        <div className="flex max-w-3xl flex-col items-center text-center">
-          <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.3em] text-muted-foreground">
-            What is KAUX
-          </p>
-          <h2 className="mt-3 text-3xl font-bold leading-[1.1] text-primary sm:mt-4 sm:text-4xl md:text-5xl lg:text-6xl">
-            Backed by real gold
-            <br />
-            reserves.
-          </h2>
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:mt-8 sm:text-base md:text-lg">
-            Designed to give a simple, transparent way to trade, hold 
-            and redeem gold. Each Krapa Reserve Gold (KAUX) token
-            represents one fine troy ounce of physical gold held in secure
-            custody. Owning KAUX represents ownership of the corresponding gold
-            held in reserve.
-          </p>
+<section className="backing band-dark" id="backing" aria-labelledby="backing-title">
+      <div className="container backing-grid">
+        <div>
+          <p className="eyebrow ruled">The backing</p>
+          <h2 id="backing-title" tabIndex={-1}>Backed by physical gold.</h2>
+          <p className="section-intro">Krapa Gold is backed by physical gold held in bank custody. We check reserves against recorded customer holdings.</p>
+          <button className="action action-outline" type="button" data-review="Learn about backing">Learn about backing</button>
         </div>
+        <ul className="backing-points">
+          <li><img src="/krapa/backing.png" alt="" /><div><h3>Physical backing</h3><p>Backed by physical gold.</p></div></li>
+          <li><img src="/krapa/custody.png" alt="" /><div><h3>Bank custody</h3><p>Held in bank custody.</p></div></li>
+          <li><img src="/krapa/reserve.png" alt="" /><div><h3>Reserve checks</h3><p>Physical gold held in reserve against customer holdings.</p></div></li>
+        </ul>
       </div>
-    </div>
+    </section>
   );
 }
+
