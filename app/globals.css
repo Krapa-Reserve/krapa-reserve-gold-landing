@@ -361,9 +361,14 @@ dialog p + p, dialog form { margin-top: 18px; }
 }
 
 @media (max-width: 350px) {
-  .hero { min-height: 648px; }
-  .hero h1 { font-size: 34px; }
-  .hero-copy { font-size: 15px; }
+  .hero { min-height: 496px; }
+  .hero::before { inset: 16% 0 0; background-position: 70% 55%; }
+  .hero::after { background: linear-gradient(180deg, #f3d89f 8%, rgb(243 216 159 / .94) 35%, rgb(237 198 120 / .78) 59%, rgb(234 187 98 / .02) 84%); }
+  .hero-content { padding-block: 24px; }
+  .hero h1 { font-size: 2.125rem; }
+  .hero-copy { margin-top: 16px; font-size: .9375rem; }
+  .hero-actions { margin-top: 20px; }
+  .hero-actions .action { min-height: 44px; font-size: .875rem; }
   .story { --story-photo: url('/krapa/story-0-narrow.webp'); }
   .story[data-active='1'] { --story-photo: url('/krapa/story-1-narrow.webp'); }
   .story[data-active='2'] { --story-photo: url('/krapa/story-2-narrow.webp'); }
