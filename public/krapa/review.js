@@ -1,5 +1,7 @@
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.header-nav');
+const backdrop = document.querySelector('.menu-backdrop');
+const covered = [...document.querySelectorAll('main, footer, .skip, .header .logo')];
 const narrow = matchMedia('(max-width: 760px)');
 const dialog = document.querySelector('#review-dialog');
 const story = document.querySelector('#gold-story');
@@ -9,16 +11,34 @@ function setMenu(open, focusToggle = false) {
   menu.setAttribute('aria-expanded', String(open));
   menu.querySelector('.visually-hidden').textContent = open ? 'Close menu' : 'Open menu';
   nav.classList.toggle('is-open', open);
-  if (focusToggle) menu.focus();
+  backdrop.hidden = !open;
+  for (const element of covered) element.inert = open;
+  if (focusToggle) menu.focus({ preventScroll: true });
 }
 
-menu.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+menu.addEventListener('click', () => {
+  const open = nav.classList.contains('is-open');
+  setMenu(!open, open);
+});
+backdrop.addEventListener('click', () => setMenu(false, true));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('is-open')) setMenu(false, true);
+  if (!nav.classList.contains('is-open')) return;
+  if (event.key === 'Escape') setMenu(false, true);
+  if (event.key !== 'Tab') return;
+  const last = nav.querySelector('[data-review=Registration]');
+  if (event.shiftKey && document.activeElement === menu) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    menu.focus();
+  }
 });
 
 function adjustForWidth() {
+  const focusedInMenu = nav.classList.contains('is-open') && document.activeElement === menu;
   setMenu(false);
+  if (focusedInMenu && !narrow.matches) nav.querySelector('button').focus({ preventScroll: true });
   for (const group of document.querySelectorAll('.footer-group')) group.open = !narrow.matches;
 }
 narrow.addEventListener('change', adjustForWidth);
