@@ -190,16 +190,16 @@ h2 { font-size: clamp(36px, 3.5vw, 50px); line-height: 1.15; letter-spacing: -.0
 .hero-actions { display: flex; flex-wrap: wrap; gap: 23px; margin-top: 42px; }
 .hero-actions .action { min-height: 63px; padding-inline: 30px; font-size: 18px; }
 
-.backing-grid { min-height: 347px; display: grid; grid-template-columns: 1fr 1.02fr; gap: 60px; padding-block: 43px 32px; }
+.backing-grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: 60px; padding-block: 43px; }
+.backing .ruled::after { border-color: var(--gold); }
 .backing h2 { margin-top: 18px; }
-.backing .section-intro { margin-top: 12px; max-width: 595px; }
-.backing .action { margin-top: 23px; min-height: 54px; min-width: min(278px, 100%); }
-.backing-points { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-self: start; margin-top: 41px; }
-.backing-points li { padding-inline: 18px 14px; }
-.backing-points li + li, .story-points li + li { border-left: 1px solid #c3b7a18f; }
-.backing-points img { width: 62px; height: 57px; object-fit: contain; margin-inline: auto; }
-.backing-points h3 { margin-top: 14px; font-size: 19px; }
-.backing-points p { margin-top: 8px; font-size: 16px; }
+.backing h2 span { white-space: nowrap; }
+.backing .action { margin-top: 24px; min-height: 48px; }
+.backing-points { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.backing-points h3 { display: flex; align-items: center; gap: 9px; font-size: 19px; }
+.backing-points svg { flex: 0 0 24px; width: 24px; height: 24px; color: var(--gold); }
+.backing-points p { margin-top: 6px; font-size: 16px; }
+.story-points li + li { border-left: 1px solid #c3b7a18f; }
 
 .story { position: relative; isolation: isolate; background: #181513; }
 .story-art { position: absolute; z-index: -1; inset: 0; background-image: var(--story-photo, url('/krapa/story-0-desktop.webp')); background-size: cover; background-position: center; }
@@ -264,7 +264,6 @@ dialog p + p, dialog form { margin-top: 18px; }
 @media (min-width: 761px) and (max-width: 1030px) {
   .hero::before { background-size: cover; }
   .backing-grid { gap: 28px; }
-  .backing-points li { padding-inline: 9px; }
   .invitation { gap: 20px; }
   .invitation .action { min-width: 0; }
   .footer-inner { gap: 14px; }
@@ -276,7 +275,6 @@ dialog p + p, dialog form { margin-top: 18px; }
   .hero-actions { margin-top: 46px; }
   .hero-actions .action-primary { min-width: 236px; }
   .hero-actions .action-outline { min-width: 214px; }
-  .backing-grid { padding-bottom: 22px; }
   .product { padding-top: 46px; }
   .invitation { margin-top: 26px; }
 }
@@ -311,16 +309,16 @@ dialog p + p, dialog form { margin-top: 18px; }
   .hero-actions .action-outline { background: #ebca854d; }
   h2 { font-size: 29px; line-height: 1.16; }
   .section-intro { font-size: 15px; line-height: 1.4; }
-  .backing-grid { display: block; min-height: 506px; padding-block: 22px 27px; }
+  .backing-grid { grid-template-columns: 1fr; gap: 20px; padding: 26px clamp(18px,6.15vw,24px) 28px; }
   .backing h2 { margin-top: 7px; font-size: 27px; }
-  .backing .section-intro { margin-top: 11px; }
-  .backing .action { min-height: 48px; min-width: min(248px, 100%); margin-top: 24px; }
-  .backing-points { display: grid; grid-template-columns: 1fr; gap: 19px; margin-top: 24px; }
-  .backing-points li, .story-points li { display: grid; grid-template-columns: 66px minmax(0,1fr); align-items: start; gap: 20px; padding: 0; text-align: left; }
-  .backing-points li + li, .story-points li + li { border-left: 0; }
-  .backing-points img { width: 52px; height: 50px; margin: 0; }
-  .backing-points h3, .story-points h3 { margin: 0; font-size: 16px; }
-  .backing-points p, .story-points p { margin-top: 3px; font-size: 14px; }
+  .backing-points { grid-template-columns: 1fr; gap: 15px; }
+  .backing-points h3 { font-size: 16px; }
+  .backing-points p { margin-top: 4px; font-size: 14px; }
+  .backing .action { margin-top: 19px; }
+  .story-points li { display: grid; grid-template-columns: 66px minmax(0,1fr); align-items: start; gap: 20px; padding: 0; text-align: left; }
+  .story-points li + li { border-left: 0; }
+  .story-points h3 { margin: 0; font-size: 16px; }
+  .story-points p { margin-top: 3px; font-size: 14px; }
   .story { --story-photo: url('/krapa/story-0-mobile.webp'); }
   .story[data-active='1'] { --story-photo: url('/krapa/story-1-mobile.webp'); }
   .story[data-active='2'] { --story-photo: url('/krapa/story-2-mobile.webp'); }
