@@ -190,14 +190,18 @@ h2 { font-size: clamp(36px, 3.5vw, 50px); line-height: 1.15; letter-spacing: -.0
 .hero-actions { display: flex; flex-wrap: wrap; gap: 23px; margin-top: 42px; }
 .hero-actions .action { min-height: 63px; padding-inline: 30px; font-size: 18px; }
 
-.backing-grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: 60px; padding-block: 43px; }
+.backing { background: radial-gradient(ellipse at 38% 20%, #252a27, #1b201e 73%); }
+.backing-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; padding-block: 46px; }
 .backing .ruled::after { border-color: var(--gold); }
 .backing h2 { margin-top: 18px; }
 .backing h2 span { white-space: nowrap; }
-.backing .action { margin-top: 24px; min-height: 48px; }
-.backing-points { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
-.backing-points h3 { display: flex; align-items: center; gap: 9px; font-size: 19px; }
-.backing-points svg { flex: 0 0 24px; width: 24px; height: 24px; color: var(--gold); }
+.backing .section-intro { margin-top: 12px; max-width: 465px; }
+.backing .action { margin-top: 22px; min-height: 48px; }
+.backing-points { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.backing-points li { padding-inline: clamp(12px, 2.1vw, 30px); }
+.backing-points li + li { border-left: 1px solid #c3b7a18f; }
+.backing-points h3 { margin-top: 14px; font-size: 19px; }
+.backing-points svg { display: block; width: 60px; height: 60px; margin-inline: auto; color: var(--gold); }
 .backing-points p { margin-top: 6px; font-size: 16px; }
 .story-points li + li { border-left: 1px solid #c3b7a18f; }
 
@@ -309,10 +313,13 @@ dialog p + p, dialog form { margin-top: 18px; }
   .hero-actions .action-outline { background: #ebca854d; }
   h2 { font-size: 29px; line-height: 1.16; }
   .section-intro { font-size: 15px; line-height: 1.4; }
-  .backing-grid { grid-template-columns: 1fr; gap: 20px; padding: 26px clamp(18px,6.15vw,24px) 28px; }
+  .backing-grid { grid-template-columns: 1fr; gap: 26px; padding: 26px clamp(18px,6.15vw,24px) 30px; }
   .backing h2 { margin-top: 7px; font-size: 27px; }
-  .backing-points { grid-template-columns: 1fr; gap: 15px; }
-  .backing-points h3 { font-size: 16px; }
+  .backing-points { grid-template-columns: 1fr; gap: 17px; }
+  .backing-points li { display: grid; grid-template-columns: 50px minmax(0,1fr); align-items: start; gap: 14px; padding: 0; }
+  .backing-points li + li { border-left: 0; }
+  .backing-points svg { width: 48px; height: 48px; margin: 0; }
+  .backing-points h3 { margin-top: 0; font-size: 16px; }
   .backing-points p { margin-top: 4px; font-size: 14px; }
   .backing .action { margin-top: 19px; }
   .story-points li { display: grid; grid-template-columns: 66px minmax(0,1fr); align-items: start; gap: 20px; padding: 0; text-align: left; }
