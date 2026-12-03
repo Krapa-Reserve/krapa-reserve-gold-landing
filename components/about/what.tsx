@@ -15,7 +15,7 @@ export default function What() {
             </svg>
             <div>
               <h3>Vault Custody</h3>
-              <p>The physical gold is held in secure institutional custody.</p>
+              <p>The physical gold is held securely by a licensed institutional custodian.</p>
             </div>
           </li>
           <li>
