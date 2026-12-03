@@ -86,7 +86,7 @@ function selectStory(button) {
 for (const [index, button] of storyButtons.entries()) {
   button.addEventListener('click', () => selectStory(button));
   button.addEventListener('keydown', event => {
-    const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: storyButtons.length - 1 }[event.key];
+    const next = { ArrowRight: index + 1, ArrowLeft: index - 1, ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: storyButtons.length - 1 }[event.key];
     if (next === undefined) return;
     event.preventDefault();
     const target = storyButtons[(next + storyButtons.length) % storyButtons.length];

@@ -19,18 +19,37 @@ export default function Home() {
       <div className="story-art" aria-hidden="true"></div>
       <div className="container story-content">
         <p className="eyebrow ruled">The Gold story</p>
-        <h2 id="story-title" tabIndex={-1}>The enduring value of gold.</h2>
+        <h2 id="story-title" tabIndex={-1}>The enduring value <span>of gold.</span></h2>
         <p className="section-intro">Gold is a tangible, limited and widely valued material. For generations, people have held gold as a lasting store of value and a steady part of a considered plan.</p>
         <ul className="story-points">
-          <li><img src="/krapa/asset.png" alt="" /><div><h3>Real Asset</h3><p>Precious metals with origins in Africa’s leading gold-producing regions.</p></div></li>
-          <li><img src="/krapa/lasting.png" alt="" /><div><h3>Lasting Value</h3><p>Treasured beyond its use as money, gold holds value across generations.</p></div></li>
-          <li><img src="/krapa/accepted.png" alt="" /><div><h3>Widely Accepted</h3><p>Recognised globally, connecting people and markets across borders.</p></div></li>
+          <li>
+            <h3>
+              <button type="button" aria-pressed="true" data-story="0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8.5 10 10 5h4l1.5 5h-7ZM3 17l1.5-5h4L10 17H3Zm11 0 1.5-5h4l1.5 5h-7Z" /></svg>
+                <span>Real Asset</span>
+              </button>
+            </h3>
+            <p>Precious metals with origins in Africa’s leading gold-producing regions.</p>
+          </li>
+          <li>
+            <h3>
+              <button type="button" aria-pressed="false" data-story="1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 12c-2-3-3.6-5-6-5a5 5 0 1 0 0 10c2.4 0 4-2 6-5s3.6-5 6-5a5 5 0 1 1 0 10c-2.4 0-4-2-6-5Z" /></svg>
+                <span>Lasting Value</span>
+              </button>
+            </h3>
+            <p>Treasured beyond its use as money, gold holds value across generations.</p>
+          </li>
+          <li>
+            <h3>
+              <button type="button" aria-pressed="false" data-story="2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 4 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5" /></svg>
+                <span>Widely Accepted</span>
+              </button>
+            </h3>
+            <p>Recognised globally, connecting people and markets across borders.</p>
+          </li>
         </ul>
-        <div className="story-controls" role="group" aria-label="Gold story image">
-          <button type="button" aria-label="Real Asset" aria-pressed="true" data-story="0"><span></span></button>
-          <button type="button" aria-label="Lasting Value" aria-pressed="false" data-story="1"><span></span></button>
-          <button type="button" aria-label="Widely Accepted" aria-pressed="false" data-story="2"><span></span></button>
-        </div>
       </div>
     </section>
 
