@@ -5,7 +5,7 @@ export default function What() {
         <div>
           <p className="eyebrow ruled">The backing</p>
           <h2 id="backing-title" tabIndex={-1}>Backed by <span>physical gold.</span></h2>
-          <p className="section-intro">We keep a separate record of each customer’s gold holdings.</p>
+          <p className="section-intro">Krapa Gold connects digital ownership to something tangible. For every digital asset we issue, we hold real gold in reserve.</p>
           <button className="action action-outline" type="button" data-review="Learn about backing">Learn about backing</button>
         </div>
         <ul className="backing-points">
@@ -15,7 +15,7 @@ export default function What() {
             </svg>
             <div>
               <h3>Vault Custody</h3>
-              <p>The physical gold is held in bank custody.</p>
+              <p>The physical gold is held in secure institutional custody.</p>
             </div>
           </li>
           <li>
@@ -25,7 +25,7 @@ export default function What() {
             </svg>
             <div>
               <h3>Audited Reserves</h3>
-              <p>Each month, we compare the gold held in reserve with recorded customer holdings.</p>
+              <p>We reconcile our gold reserves against digital assets in circulation.</p>
             </div>
           </li>
         </ul>

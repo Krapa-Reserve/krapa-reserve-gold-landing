@@ -69,7 +69,7 @@ export default function Home() {
     <p className="eyebrow" id="review-status">Owner review</p>
     <h2 id="review-title"></h2>
     <p id="review-description"></p>
-    <div id="backing-evidence" hidden><p>Customer allocations are recorded separately from the reserve. Reserve checks compare physical gold held in custody with recorded customer holdings.</p><p className="review-note">Before publication, confirm custody records, reconciliation scope and frequency, and approved wording, including the Audited Reserves heading. Clear the dated reserve figure and public audit reports together before adding the figure and a View all audits link.</p></div>
+    <div id="backing-evidence" hidden><p>We reconcile our gold reserves against digital assets in circulation.</p><p className="review-note">Before publication, confirm institutional custody records, reconciliation scope, audit frequency, and approved wording, including the Audited Reserves heading. Clear the dated reserve figure and public audit reports together before adding the figure and a View all audits link.</p></div>
     <form method="dialog"><button className="action action-primary" autoFocus>Close</button></form>
   </dialog>
 <Script src="/krapa/review.js" strategy="afterInteractive" />

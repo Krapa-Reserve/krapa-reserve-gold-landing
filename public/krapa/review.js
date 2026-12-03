@@ -47,7 +47,7 @@ adjustForWidth();
 const reviewStates = {
   'Registration': ['Owner review', 'This is the registration entry point for Krapa Reserve Gold. The final registration destination is pending.'],
   'Log in': ['Owner review', 'This is the sign-in entry point for an existing Krapa Reserve Gold account. The final sign-in destination is pending.'],
-  'Learn about backing': ['Owner review · Backing detail', 'Physical gold backs Krapa Gold and is held in bank custody.'],
+  'Learn about backing': ['Owner review · Backing detail', 'Krapa Gold is backed by physical gold held in secure institutional custody.'],
   'Stay informed': ['Owner review · Signup pending', 'The signup service and consent wording are pending. No subscription was created.'],
 };
 
