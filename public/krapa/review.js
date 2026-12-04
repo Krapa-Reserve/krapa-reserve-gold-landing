@@ -88,7 +88,8 @@ document.addEventListener('click', event => {
   event.preventDefault();
   setMenu(false);
   if (location.hash !== hash) history.pushState(null, '', hash);
-  target.scrollIntoView({ block: 'start' });
+  if (hash === '#home') scrollTo({ top: 0, behavior: 'instant' });
+  else target.scrollIntoView({ block: 'start' });
   (target.querySelector('h2[tabindex], a.logo') ?? target).focus({ preventScroll: true });
 });
 
@@ -118,34 +119,48 @@ function show(index) {
   description.textContent=chapter.description;
   icon.setAttribute('d',chapter.icon);
 }
+const header = document.querySelector('.header');
+function headerHeight() {
+  return header.getBoundingClientRect().height;
+}
+function screenHeight() {
+  return Math.max(1, innerHeight - headerHeight());
+}
 function update() {
-  const top=track.getBoundingClientRect().top;
-  const travel=track.offsetHeight-story.offsetHeight;
-  const progress=travel>0?Math.max(0,Math.min(1,-top/travel)):0;
-  show(Math.min(2,Math.floor(progress*3)));
+  const top = track.getBoundingClientRect().top - headerHeight();
+  const travel = track.offsetHeight - story.offsetHeight;
+  const progress = travel > 0 ? Math.max(0, Math.min(1, -top / travel)) : 0;
+  show(Math.min(2, Math.floor(progress * chapters.length)));
 }
 function size() {
+  document.documentElement.style.setProperty('--header-height', headerHeight() + 'px');
   story.style.removeProperty('--scene-height');
-  const needed=Math.max(innerHeight,story.scrollHeight);
-  story.style.setProperty('--scene-height',needed+'px');
-  track.style.height=(needed+innerHeight*2)+'px';
+  const needed = Math.max(screenHeight(), story.scrollHeight);
+  story.style.setProperty('--scene-height', needed + 'px');
+  track.style.height = (needed + screenHeight() * 2) + 'px';
   update();
 }
 function move(step) {
-  const next=Math.max(0,Math.min(2,active+step));
-  const travel=track.offsetHeight-story.offsetHeight;
-  const target=track.getBoundingClientRect().top+scrollY+travel*(next===2?.9:next===1?.5:.08);
-  scrollTo({top:target,behavior:'instant'});
+  const next = Math.max(0, Math.min(chapters.length - 1, active + step));
+  const progress = [0.08, 0.5, 0.9][next];
+  const top = track.getBoundingClientRect().top + scrollY - headerHeight();
+  const travel = track.offsetHeight - story.offsetHeight;
+  scrollTo({top: top + travel * progress, behavior: 'instant'});
   update();
 }
-for(const button of controls.querySelectorAll('button'))button.addEventListener('click',()=>move(Number(button.dataset.step)));
-controls.addEventListener('keydown',event=>{
-  const step={ArrowLeft:-1,ArrowRight:1}[event.key];
-  if(step===undefined)return;
-  event.preventDefault();move(step);
+for (const button of controls.querySelectorAll('button')) {
+  button.addEventListener('click', () => move(Number(button.dataset.step)));
+}
+controls.addEventListener('keydown', event => {
+  const step = {ArrowLeft: -1, ArrowRight: 1}[event.key];
+  if (step === undefined) return;
+  event.preventDefault();
+  move(step);
 });
-addEventListener('scroll',update,{passive:true});
-addEventListener('resize',size);
-new ResizeObserver(size).observe(story.querySelector('.intro'));
+addEventListener('scroll', update, {passive: true});
+addEventListener('resize', size);
+const storyResize = new ResizeObserver(size);
+storyResize.observe(header);
+storyResize.observe(story.querySelector('.intro'));
 document.fonts.ready.then(size);
 size();
