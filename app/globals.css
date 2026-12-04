@@ -582,3 +582,33 @@ h1, h2, h3 { font-weight: 700; }
 .product, .closing-screen { min-height: calc(100svh - var(--header-height)); }
 #main, #backing, #product, #gold-story { scroll-margin-top: var(--header-height); }
 @media (max-width: 760px) { :root { --header-height: 64px; } }
+/* Compact screens retain content minimums instead of cropping the page groups. */
+@media (max-width: 760px) {
+  .hero::before {
+    background-position: 81% bottom;
+    background-size: auto 100%;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+  }
+  .hero::after {
+    background: linear-gradient(180deg, #f3d89f 4%, rgb(243 216 159 / .94) 32%, rgb(237 198 120 / .72) 57%, rgb(234 187 98 / .02) 87%);
+  }
+  .ecosystem { padding-block: 14px; }
+  .ecosystem-roles { margin-top: 12px; }
+  .ecosystem-roles li, .ecosystem-roles li + li { padding-block: 8px; }
+  .footer-brand { margin-bottom: 9px; }
+  .footer-inner { padding-top: 10px; }
+  .backing h2 span { white-space: normal; }
+}
+@media (max-width: 350px) {
+  .hero-content { padding-bottom: 86px; }
+  .hero::before { background-position: 80% bottom; background-size: auto 92%; }
+  .hero::after {
+    background: linear-gradient(180deg, #f3d89f 4%, rgb(243 216 159 / .96) 35%, rgb(237 198 120 / .71) 61%, rgb(234 187 98 / .02) 88%);
+  }
+  .product .section-intro { line-height: 1.35; }
+  .promises p { margin-top: 5px; }
+  .ecosystem h2 { font-size: 1.375rem; }
+  .ecosystem .section-intro { font-size: .8125rem; }
+  .ecosystem-roles li, .ecosystem-roles li + li { padding-block: 6px; }
+  .ecosystem-roles p { font-size: .8125rem; line-height: 1.35; }
+}
