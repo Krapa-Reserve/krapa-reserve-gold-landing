@@ -4,7 +4,7 @@ const backdrop = document.querySelector('.menu-backdrop');
 const covered = [...document.querySelectorAll('main, footer, .skip, .header .logo')];
 const narrow = matchMedia('(max-width: 760px)');
 const dialog = document.querySelector('#review-dialog');
-const story = document.querySelector('#gold-story');
+
 let returnFocus;
 
 function setMenu(open, focusToggle = false) {
@@ -78,23 +78,6 @@ document.querySelector('#signup').addEventListener('submit', event => {
   openReview('Stay informed', trigger);
 });
 
-const storyButtons = [...document.querySelectorAll('[data-story]')];
-function selectStory(button) {
-  story.dataset.active = button.dataset.story;
-  for (const item of storyButtons) item.setAttribute('aria-pressed', String(item === button));
-}
-for (const [index, button] of storyButtons.entries()) {
-  button.addEventListener('click', () => selectStory(button));
-  button.addEventListener('keydown', event => {
-    const next = { ArrowRight: index + 1, ArrowLeft: index - 1, ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: storyButtons.length - 1 }[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    const target = storyButtons[(next + storyButtons.length) % storyButtons.length];
-    target.focus({ preventScroll: true });
-    selectStory(target);
-  });
-}
-
 document.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a[href^="#"]');
@@ -108,3 +91,61 @@ document.addEventListener('click', event => {
   target.scrollIntoView({ block: 'start' });
   (target.querySelector('h2[tabindex], a.logo') ?? target).focus({ preventScroll: true });
 });
+
+
+const chapters = [
+ {title:'Real Asset',description:'Precious metals with origins in Africa’s leading gold-producing regions.',alt:'A hand holding gold granules above a tray',icon:'M8.5 10 10 5h4l1.5 5h-7ZM3 17l1.5-5h4L10 17H3Zm11 0 1.5-5h4l1.5 5h-7Z'},
+ {title:'Lasting Value',description:'Treasured beyond its use as money, gold holds value across generations.',alt:'The front-facing Asante Golden Stool, Sika Dwa Kofi',icon:'M12 12c-2-3-3.6-5-6-5a5 5 0 1 0 0 10c2.4 0 4-2 6-5s3.6-5 6-5a5 5 0 1 1 0 10c-2.4 0-4-2-6-5Z'},
+ {title:'Widely Accepted',description:'Recognised globally, connecting people and markets across borders.',alt:'Hands wearing textured gold bangles',icon:'m12 4 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5'}
+];
+const story = document.querySelector('.editorial-story');
+const track = document.querySelector('.story-scroll');
+const image = document.querySelector('#chapter-image');
+const title = document.querySelector('#chapter-title');
+const description = document.querySelector('#chapter-description');
+const icon = document.querySelector('#chapter-icon');
+const controls = document.querySelector('.chapter-controls');
+for (let i=0;i<3;i++) { const photo=new Image();photo.src='/krapa/story-'+i+'-desktop.webp'; }
+let active = -1;
+function show(index) {
+  if (index===active) return;
+  active=index;
+  const chapter=chapters[index];
+  story.dataset.chapter=index;
+  image.src='/krapa/story-'+index+'-desktop.webp';
+  image.alt=chapter.alt;
+  title.textContent=chapter.title;
+  description.textContent=chapter.description;
+  icon.setAttribute('d',chapter.icon);
+}
+function update() {
+  const top=track.getBoundingClientRect().top;
+  const travel=track.offsetHeight-story.offsetHeight;
+  const progress=travel>0?Math.max(0,Math.min(1,-top/travel)):0;
+  show(Math.min(2,Math.floor(progress*3)));
+}
+function size() {
+  story.style.removeProperty('--scene-height');
+  const needed=Math.max(innerHeight,story.scrollHeight);
+  story.style.setProperty('--scene-height',needed+'px');
+  track.style.height=(needed+innerHeight*2)+'px';
+  update();
+}
+function move(step) {
+  const next=Math.max(0,Math.min(2,active+step));
+  const travel=track.offsetHeight-story.offsetHeight;
+  const target=track.getBoundingClientRect().top+scrollY+travel*(next===2?.9:next===1?.5:.08);
+  scrollTo({top:target,behavior:'instant'});
+  update();
+}
+for(const button of controls.querySelectorAll('button'))button.addEventListener('click',()=>move(Number(button.dataset.step)));
+controls.addEventListener('keydown',event=>{
+  const step={ArrowLeft:-1,ArrowRight:1}[event.key];
+  if(step===undefined)return;
+  event.preventDefault();move(step);
+});
+addEventListener('scroll',update,{passive:true});
+addEventListener('resize',size);
+new ResizeObserver(size).observe(story.querySelector('.intro'));
+document.fonts.ready.then(size);
+size();
