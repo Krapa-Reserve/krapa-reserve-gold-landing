@@ -175,9 +175,15 @@ h2 { font-size: clamp(36px, 3.5vw, 50px); line-height: 1.15; letter-spacing: -.0
 .header-nav .plain { min-height: 44px; }
 .header-account { display: flex; gap: clamp(12px, 1.389vw, 20px); }
 .header-account .action { min-height: 51px; }
+@media (min-width: 761px) {
+  .header-account .action { min-height: 44px; padding-block: 0; }
+}
 .header-account .action-outline { border-color: var(--gold); }
 .header-account .action-gold { min-width: 186px; }
 .menu-backdrop { position: fixed; inset: 72px 0 0; background: rgb(16 16 14 / .52); }
+@media (max-width: 760px) {
+  .menu-backdrop { background: rgb(16 16 14 / .72); }
+}
 .menu-toggle { display: none; }
 
 .hero { position: relative; isolation: isolate; min-height: 728px; background: #d9b576; }
