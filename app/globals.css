@@ -743,3 +743,10 @@ h1, h2, h3 { font-weight: 700; }
     mask-image: linear-gradient(90deg, #0002 8%, #0004 67%, #0009);
   }
 }
+
+@media (max-width: 350px) {
+  .opening-screen .backing::before {
+    background-position: 91% 45%;
+    mask-image: linear-gradient(90deg, #0001 24%, #0002 68%, #0008);
+  }
+}
