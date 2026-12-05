@@ -377,7 +377,7 @@ h1, h2, h3 { font-weight: 700; }
   display:flex;
   flex-direction:column;
   min-height:790px;
-  background: var(--story-surface);
+  background:#181513;
 }
 .editorial-story[data-chapter="1"]{--subject:50% 44%;--veil:linear-gradient(158deg,#181513f5 0%,#181513e3 17%,#18151354 37%,transparent 56%)}
 .editorial-story[data-chapter="2"]{--subject:50% 56%;--shade:linear-gradient(14deg,#181513fa 1%,#181513ca 17%,transparent 40%)}
@@ -504,7 +504,7 @@ h1, h2, h3 { font-weight: 700; }
 .backing h2{font-size:38px;margin-top:12px}
 .backing .action{margin-top:16px}
 .backing-points p{font-size:14px}
-.story-scroll { position: relative; --story-surface: #181513; }
+.story-scroll { position: relative; }
 /* Two fixed screen lengths drive progression after the scene pins. */
 .story-scroll::after { content: ""; display: block; height: calc(2 * var(--page-screen-height)); }
 .editorial-story .chapter{min-height:0}
@@ -589,21 +589,7 @@ h1, h2, h3 { font-weight: 700; }
   min-height: var(--page-screen-height);
 }
 #main, #backing, #product, #gold-story { scroll-margin-top: var(--header-height); }
-@media (max-width: 760px) {
-  :root { --header-height: 64px; }
-
-  /* The track paints any space revealed below the pinned scene.
-     Product follows in normal flow, outside this backdrop. */
-  .story-scroll { background-color: var(--story-surface); }
-  .editorial-story .scene::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    inset: auto 0 0;
-    height: 24px;
-    background: linear-gradient(transparent, var(--story-surface));
-  }
-}
+@media (max-width: 760px) { :root { --header-height: 64px; } }
 /* Compact screens retain content minimums instead of cropping the page groups. */
 @media (max-width: 760px) {
   .hero::before {
