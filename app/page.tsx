@@ -31,8 +31,9 @@ export default function Home() {
           <p id="chapter-description">Precious metals with origins in Africa’s leading gold-producing regions.</p>
         </div>
         <div className="chapter-controls" role="group" aria-label="Change Gold story chapter">
-          <button type="button" data-step="-1" aria-label="Previous chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button>
-          <button type="button" data-step="1" aria-label="Next chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
+          <button type="button" data-chapter-target="0" aria-label="Real Asset" aria-current="true" />
+          <button type="button" data-chapter-target="1" aria-label="Lasting Value" />
+          <button type="button" data-chapter-target="2" aria-label="Widely Accepted" />
         </div>
       </figcaption>
     </figure>

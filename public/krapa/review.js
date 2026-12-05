@@ -97,7 +97,7 @@ document.addEventListener('click', event => {
 const chapters = [
  {title:'Real Asset',description:'Precious metals with origins in Africa’s leading gold-producing regions.',alt:'A hand holding gold granules above a tray',icon:'M8.5 10 10 5h4l1.5 5h-7ZM3 17l1.5-5h4L10 17H3Zm11 0 1.5-5h4l1.5 5h-7Z'},
  {title:'Lasting Value',description:'Treasured beyond its use as money, gold holds value across generations.',alt:'The front-facing Asante Golden Stool, Sika Dwa Kofi',icon:'M12 12c-2-3-3.6-5-6-5a5 5 0 1 0 0 10c2.4 0 4-2 6-5s3.6-5 6-5a5 5 0 1 1 0 10c-2.4 0-4-2-6-5Z'},
- {title:'Widely Accepted',description:'Recognised globally, connecting people and markets across borders.',alt:'Hands wearing textured gold bangles',icon:'m12 4 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5'}
+ {title:'Widely Accepted',description:'Recognised globally, connecting people and markets across borders.',alt:'A large angled cast gold bar on black cloth, surrounded by other bullion bars',icon:'m12 4 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5'}
 ];
 const story = document.querySelector('.editorial-story');
 const track = document.querySelector('.story-scroll');
@@ -106,18 +106,33 @@ const title = document.querySelector('#chapter-title');
 const description = document.querySelector('#chapter-description');
 const icon = document.querySelector('#chapter-icon');
 const controls = document.querySelector('.chapter-controls');
-for (let i=0;i<3;i++) { const photo=new Image();photo.src='/krapa/story-'+i+'-desktop.webp'; }
+const dots = [...controls.querySelectorAll('button')];
+
+// Gold Coast Refinery photograph. Publication permission is pending.
+function chapterPhoto(index) {
+  return index === 2 ? '/krapa/refinery-bullion.jpeg' : '/krapa/story-' + index + '-desktop.webp';
+}
+
+for (const index of chapters.keys()) {
+  const photo = new Image();
+  photo.src = chapterPhoto(index);
+}
 let active = -1;
 function show(index) {
   if (index===active) return;
   active=index;
   const chapter=chapters[index];
   story.dataset.chapter=index;
-  image.src='/krapa/story-'+index+'-desktop.webp';
+  image.src = chapterPhoto(index);
   image.alt=chapter.alt;
   title.textContent=chapter.title;
   description.textContent=chapter.description;
-  icon.setAttribute('d',chapter.icon);
+  icon.setAttribute('d', chapter.icon);
+  dots.forEach((button, i) => {
+    if (i === index) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  });
+  alignChapterDots();
 }
 const header = document.querySelector('.header');
 function headerHeight() {
@@ -140,23 +155,46 @@ function size() {
   track.style.height = (needed + screenHeight() * 2) + 'px';
   update();
 }
-function move(step) {
-  const next = Math.max(0, Math.min(chapters.length - 1, active + step));
+function move(next) {
   const progress = [0.08, 0.5, 0.9][next];
   const top = track.getBoundingClientRect().top + scrollY - headerHeight();
   const travel = track.offsetHeight - story.offsetHeight;
   scrollTo({top: top + travel * progress, behavior: 'instant'});
   update();
 }
-for (const button of controls.querySelectorAll('button')) {
-  button.addEventListener('click', () => move(Number(button.dataset.step)));
+for (const button of dots) {
+  button.addEventListener('click', () => move(Number(button.dataset.chapterTarget)));
 }
 controls.addEventListener('keydown', event => {
-  const step = {ArrowLeft: -1, ArrowRight: 1}[event.key];
-  if (step === undefined) return;
+  const current = dots.indexOf(event.target);
+  const direction = { ArrowUp: -1, ArrowDown: 1 }[event.key];
+  if (current < 0 || direction === undefined) return;
   event.preventDefault();
-  move(step);
+  const next = (current + direction + dots.length) % dots.length;
+  dots[next].focus({ preventScroll: true });
+  move(next);
 });
+
+function alignChapterDots() {
+  const heading = title.getBoundingClientRect();
+  const body = description.getBoundingClientRect();
+  const line = parseFloat(getComputedStyle(description).lineHeight);
+  const first = heading.top + heading.height / 2;
+  const last = body.bottom - line / 2;
+  const middle = (first + last) / 2;
+  const trackBox = controls.getBoundingClientRect();
+  const previousShift = parseFloat(controls.style.getPropertyValue('--track-shift')) || 0;
+  const shift = previousShift + middle - (trackBox.top + trackBox.height / 2);
+  controls.style.setProperty('--track-shift', shift + 'px');
+  dots.forEach((dot, index) => {
+    const centre = first + index * (last - first) / 2;
+    dot.style.setProperty('--dot-y', (centre - dot.getBoundingClientRect().top) + 'px');
+  });
+}
+
+const captionResize = new ResizeObserver(alignChapterDots);
+captionResize.observe(title);
+captionResize.observe(description);
 addEventListener('scroll', update, {passive: true});
 addEventListener('resize', size);
 const storyResize = new ResizeObserver(size);

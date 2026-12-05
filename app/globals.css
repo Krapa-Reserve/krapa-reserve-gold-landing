@@ -750,3 +750,93 @@ h1, h2, h3 { font-weight: 700; }
     mask-image: linear-gradient(90deg, #0001 24%, #0002 68%, #0008);
   }
 }
+
+/* Gold Story chapter caption and vertical navigation. */
+.editorial-story .caption {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 400px);
+  justify-content: end;
+  align-items: center;
+  gap: 8px;
+}
+.editorial-story .chapter-copy {
+  grid-area: 1 / 2;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 6px 10px;
+}
+.editorial-story .chapter-copy > svg { grid-area: 1 / 1; align-self: center; margin: 0; }
+.editorial-story .chapter-copy h3 { grid-area: 1 / 2; }
+.editorial-story .chapter-copy p { grid-area: 2 / 1 / 3 / -1; }
+.editorial-story .chapter-controls {
+  grid-area: 1 / 1;
+  position: relative;
+  top: var(--track-shift, 0px);
+  flex-direction: column;
+  gap: 0;
+}
+.editorial-story .chapter-controls button,
+.editorial-story .chapter-controls button:hover {
+  border: 0;
+  border-radius: 4px;
+  position: relative;
+  color: #ffe3a2;
+  background: transparent;
+}
+.editorial-story .chapter-controls button::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: var(--dot-y, 50%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.editorial-story .chapter-controls button[aria-current="true"]::after { background: currentColor; }
+.editorial-story .chapter-controls button:hover::after { box-shadow: 0 0 0 4px #c5ab7244; }
+@media (min-width: 761px) {
+  .editorial-story .scene::after {
+    background: var(--veil), radial-gradient(ellipse 850px 240px at right bottom, #181513f7 48%, #181513b8 72%, transparent);
+  }
+}
+@media (max-width: 760px) {
+  .editorial-story .caption { grid-template-columns: 44px minmax(0, 1fr); gap: 7px; }
+  .editorial-story .chapter-copy { grid-template-columns: 26px minmax(0, 1fr); gap: 6px 8px; }
+}
+
+.editorial-story[data-chapter="2"] .scene img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  mask-image: none;
+}
+
+.editorial-story[data-chapter="2"] .scene::after {
+  background:
+    radial-gradient(ellipse 930px 375px at left top, #181513f0 34%, #181513bc 61%, transparent),
+    radial-gradient(ellipse 690px 240px at right bottom, #181513e8 24%, #181513a8 66%, transparent);
+}
+
+@media (max-width: 760px) {
+  .editorial-story[data-chapter="2"] .scene img { object-position: 43% center; }
+  .editorial-story[data-chapter="2"] .scene::after {
+    background:
+      radial-gradient(ellipse 480px 345px at left top, #181513f0 34%, #181513c7 63%, transparent),
+      radial-gradient(ellipse 410px 215px at right bottom, #181513ef 34%, #181513ae 64%, transparent);
+  }
+}
+
+@media (max-width: 350px) {
+  .editorial-story:is([data-chapter="0"], [data-chapter="1"]) .scene::after {
+    background:
+      radial-gradient(ellipse 310px 130px at 112px 198px, #181513b8 26%, transparent),
+      radial-gradient(ellipse 275px 115px at 128px calc(100% - 58px), #181513a8 35%, transparent),
+      var(--veil), var(--shade);
+  }
+}
