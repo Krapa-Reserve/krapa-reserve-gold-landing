@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-label="Goldworking and reserve doodles in champagne on charcoal">
+<defs>
+<g id="ingot"><path d="M-45 30l7-30 22-18 48-1 15 21 7 27q1 4-5 4l-87 1q-9 0-7-4Z"/><path d="M-38 0q1 5 9 5l70-2 6-1m-8 2 9 28"/></g>
+<g id="scoop"><path d="M-54 2Q-30-16 5 0l28 12 23-8q8-2 9 4t-6 8l-26 9Q-19 49-54 2Z"/><path d="M-54 2q29 22 87 10"/><circle cx="-28" cy="2" r="3"/><circle cx="-17" cy="-2" r="3"/><circle cx="-7" cy="4" r="3"/><circle cx="3" cy="3" r="2.4"/><circle cx="-15" cy="7" r="2.5"/></g>
+<g id="sheet"><path d="M-47 19l13-42q1-6 8-6l58 9q17 3 14 17L31 32q-3 8-15 6l-60-12q-7-1-3-7Z"/><path d="M32-20Q17-22 12-11t8 16l22 4m-24-5q14 3 13 14-1 9-12 9l-61-11"/></g>
+<g id="crucible"><ellipse cx="0" cy="-22" rx="36" ry="11"/><path d="M-36-22l13 49q3 10 24 10 20 0 23-10l12-49m-68 12q32 15 63 1m-5 40 11 6-17 4h-38l-12-4 10-7"/></g>
+<g id="tongs"><path d="M-55 30Q-22 17 5-3l18-14q9-10 20-11l5 6-18 10-13 13Q-12 24-52 36Z M-54-30Q-23-21 3-4l18 14q13 9 22 9l5-6-19-7-13-12Q-13-27-51-36Z"/><circle cx="5" cy="-2" r="4"/></g>
+<g id="mould"><path d="M-50 12l11-36 79-7 20 42-12 15-84 5Z"/><path d="M-50 12l92-7 18 6M-30-16l63-6 9 19-80 7Z M-38 4l15-9 46-5 19 7M42 5l6 21"/></g>
+<g id="forge"><path d="M-52 9h78l23-9q1 12-12 20l-12 4-9 17 17 5v7h-65v-8l18-4-9-13q-17-2-29-19Z"/><path d="M-30-31l22-10 9 17-23 11Z M-12-19l27 29 8-6L-4-23"/></g>
+<g id="balance"><path d="M-33-14l7-17 45-1 16 18m-59-9 48-1M-49-14h99l-3 8H-46Zm34 8v7m30-7v7M-35 2h71l12 17v10h-95V19Zm-11 18h94M-18 8h32l5 8h-41Zm-17 21v5h9v-5m52 0v5h9v-5"/></g>
+<g id="calipers"><path d="M-47-27h92v8h-92zm5 8v38h14V7h-7v-26m53 0v36h14V6h-7v-25M12-29h25v12H12Zm-33 3v5m-8-5v5m-8-5v5m25-5v5"/></g>
+<g id="touchstone"><path d="M-43 23q-12-5-7-17l15-24q4-6 15-7l49 2q13 1 19 14l5 22q1 10-11 13Zm10-9 15-24m1 26 14-24m3 24 14-24m4 24 14-23"/></g>
+<g id="seal"><path d="M-24-26-6-14m3 0C9-31 45-30 51-6S32 35 10 31s-33-26-13-45Z M-2-17Q-20-48-42-28t13 36l20-7"/><path d="m10-4 4-4v20m-5 0h10m7-17q8-8 13 1t-11 15h14"/></g>
+<g id="ledger"><path d="M-49-16q23-7 49 5 23-14 47-8l6 39q-25-5-52 7-24-10-47-3Zm49 5 1 38m-47-4 1 6q22-5 46 2 24-10 54-5l-2-6"/><path d="M-38-5q13-2 26 4m-25 4q13-2 26 4m23-9q12-6 25-5"/></g>
+</defs>
+<rect width="1200" height="610" fill="#202321"/>
+<g fill="none" stroke="#C5AB72" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<use href="#ingot" transform="translate(19 14) rotate(-24) scale(1.04)"/>
+<use href="#touchstone" transform="translate(156 42) rotate(18) scale(0.64)"/>
+<use href="#sheet" transform="translate(290 20) rotate(-25) scale(0.98)"/>
+<use href="#calipers" transform="translate(424 56) rotate(24) scale(0.83)"/>
+<use href="#mould" transform="translate(548 7) rotate(-16) scale(0.92)"/>
+<use href="#scoop" transform="translate(698 51) rotate(18) scale(0.93)"/>
+<use href="#seal" transform="translate(832 15) rotate(-19) scale(0.8)"/>
+<use href="#forge" transform="translate(962 57) rotate(15) scale(0.96)"/>
+<use href="#crucible" transform="translate(1118 19) rotate(-22) scale(1.06)"/>
+<use href="#balance" transform="translate(1214 94) rotate(15) scale(0.92)"/>
+<use href="#mould" transform="translate(61 132) rotate(20) scale(0.95)"/>
+<use href="#balance" transform="translate(211 151) rotate(-12) scale(1.02)"/>
+<use href="#ledger" transform="translate(350 129) rotate(12) scale(0.77)"/>
+<use href="#tongs" transform="translate(476 156) rotate(-23) scale(0.96)"/>
+<use href="#ingot" transform="translate(621 127) rotate(13) scale(1.08)"/>
+<use href="#touchstone" transform="translate(755 157) rotate(-20) scale(0.75)"/>
+<use href="#sheet" transform="translate(896 126) rotate(26) scale(0.93)"/>
+<use href="#calipers" transform="translate(1043 155) rotate(-15) scale(1)"/>
+<use href="#ledger" transform="translate(1158 167) rotate(17) scale(0.71)"/>
+<use href="#crucible" transform="translate(-3 243) rotate(23) scale(0.98)"/>
+<use href="#seal" transform="translate(107 242) rotate(-14) scale(0.79)"/>
+<use href="#scoop" transform="translate(267 254) rotate(-26) scale(0.97)"/>
+<use href="#forge" transform="translate(408 234) rotate(18) scale(0.96)"/>
+<use href="#touchstone" transform="translate(554 251) rotate(10) scale(0.78)"/>
+<use href="#balance" transform="translate(698 232) rotate(-16) scale(0.92)"/>
+<use href="#ledger" transform="translate(836 251) rotate(17) scale(0.88)"/>
+<use href="#mould" transform="translate(974 245) rotate(10) scale(1.02)"/>
+<use href="#tongs" transform="translate(1126 269) rotate(-19) scale(1.06)"/>
+<use href="#calipers" transform="translate(63 355) rotate(-22) scale(0.92)"/>
+<use href="#sheet" transform="translate(176 356) rotate(10) scale(1.09)"/>
+<use href="#tongs" transform="translate(333 369) rotate(16) scale(0.96)"/>
+<use href="#crucible" transform="translate(477 341) rotate(-16) scale(0.92)"/>
+<use href="#scoop" transform="translate(607 366) rotate(20) scale(0.89)"/>
+<use href="#seal" transform="translate(749 363) rotate(21) scale(0.84)"/>
+<use href="#ingot" transform="translate(897 356) rotate(-18) scale(1.06)"/>
+<use href="#balance" transform="translate(1047 368) rotate(18) scale(0.93)"/>
+<use href="#touchstone" transform="translate(1201 384) rotate(12) scale(0.75)"/>
+<use href="#ledger" transform="translate(12 473) rotate(-12) scale(0.94)"/>
+<use href="#forge" transform="translate(131 475) rotate(21) scale(0.88)"/>
+<use href="#ingot" transform="translate(265 467) rotate(-24) scale(1.04)"/>
+<use href="#calipers" transform="translate(408 478) rotate(13) scale(0.88)"/>
+<use href="#mould" transform="translate(557 465) rotate(16) scale(1.04)"/>
+<use href="#sheet" transform="translate(687 478) rotate(-17) scale(0.94)"/>
+<use href="#crucible" transform="translate(827 467) rotate(18) scale(0.92)"/>
+<use href="#tongs" transform="translate(962 471) rotate(-18) scale(0.91)"/>
+<use href="#seal" transform="translate(1105 473) rotate(10) scale(0.92)"/>
+<use href="#balance" transform="translate(52 588) rotate(-13) scale(1.06)"/>
+<use href="#scoop" transform="translate(193 583) rotate(17) scale(1.03)"/>
+<use href="#crucible" transform="translate(343 564) rotate(-12) scale(0.78)"/>
+<use href="#touchstone" transform="translate(489 586) rotate(16) scale(0.9)"/>
+<use href="#ledger" transform="translate(634 580) rotate(-16) scale(1.01)"/>
+<use href="#forge" transform="translate(777 583) rotate(13) scale(0.9)"/>
+<use href="#mould" transform="translate(919 587) rotate(-18) scale(0.99)"/>
+<use href="#calipers" transform="translate(1055 578) rotate(22) scale(0.95)"/>
+<use href="#sheet" transform="translate(1184 612) rotate(-13) scale(0.85)"/>
+</g></svg>

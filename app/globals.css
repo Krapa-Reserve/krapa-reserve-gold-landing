@@ -719,3 +719,27 @@ h1, h2, h3 { font-weight: 700; }
   dialog:has(#backing-evidence:not([hidden])) { padding: 16px; font-size: .875rem; }
   dialog:has(#backing-evidence:not([hidden])) h2 { font-size: 1.5rem; margin-bottom: 8px; }
 }
+
+/* Decorative goldworking artwork in Backing. */
+.opening-screen .backing {
+  position: relative;
+  isolation: isolate;
+}
+.opening-screen .backing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/krapa/goldworking-pattern.svg') right 48% / 900px auto no-repeat;
+  opacity: .69;
+  mask-image: linear-gradient(90deg, transparent 25%, #0002 48%, #000 72%);
+}
+@media (max-width: 760px) {
+  .opening-screen .backing::before {
+    background-position: 78% 45%;
+    background-size: 690px auto;
+    opacity: .40;
+    mask-image: linear-gradient(90deg, #0002 8%, #0004 67%, #0009);
+  }
+}
