@@ -84,7 +84,34 @@ export default function Home() {
     <p className="eyebrow" id="review-status">Owner review</p>
     <h2 id="review-title"></h2>
     <p id="review-description"></p>
-    <div id="backing-evidence" hidden><p>We reconcile our gold reserves against digital assets in circulation.</p><p className="review-note">Before publication, confirm institutional custody records, reconciliation scope, audit frequency, and approved wording, including the Audited Reserves heading. Clear the dated reserve figure and public audit reports together before adding the figure and a View all audits link.</p></div>
+    <div id="backing-evidence" hidden>
+      <p>Krapa Gold connects digital ownership to something tangible. For every digital asset we issue, we hold real gold in reserve.</p>
+      <ul className="detail-points">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 8.5 12 3l9 5.5H3Zm2.5 0V21m13-12.5V21M3 21h18M9.5 21v-7a2.5 2.5 0 0 1 5 0v7" />
+        </svg>
+        <div>
+          <h3>Vault Custody</h3>
+          <p>The physical gold is held securely by a licensed institutional custodian.</p>
+        </div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 21s8-3 8-9V6l-8-3-8 3v6c0 6 8 9 8 9Z" />
+          <path d="m8.5 11.5 2.4 2.4 4.6-4.6" />
+        </svg>
+        <div>
+          <h3>Audited Reserves</h3>
+          <p>We reconcile our gold reserves against digital assets in circulation.</p>
+        </div>
+      </li>
+    </ul>
+      <details className="detail-review">
+        <summary>Publication notes</summary>
+        <p className="review-note">Before publication, confirm institutional custody records, reconciliation scope, audit frequency, and approved wording, including the Audited Reserves heading. Clear the dated reserve figure and public audit reports together before adding the figure and a View all audits link.</p>
+      </details>
+    </div>
     <form method="dialog"><button className="action action-primary" autoFocus>Close</button></form>
   </dialog>
 <Script src="/krapa/review.js" strategy="afterInteractive" />
