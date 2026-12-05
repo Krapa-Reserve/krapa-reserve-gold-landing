@@ -135,40 +135,31 @@ function show(index) {
   alignChapterDots();
 }
 const header = document.querySelector('.header');
-const opening = document.querySelector('.opening-screen');
-let chapterStart = 0;
-let chapterTravel = 0;
-let scrollFrame = 0;
-let measuredHeaderHeight;
-
-function update() {
-  const progress = chapterTravel > 0 ? (scrollY - chapterStart) / chapterTravel : 0;
-  const index = Math.floor(progress * chapters.length);
-  show(Math.max(0, Math.min(chapters.length - 1, index)));
+function headerHeight() {
+  return header.getBoundingClientRect().height;
 }
-
-function measureStory() {
-  const height = header.getBoundingClientRect().height;
-  if (height !== measuredHeaderHeight) {
-    measuredHeaderHeight = height;
-    document.documentElement.style.setProperty('--header-height', height + 'px');
-  }
-  chapterStart = track.getBoundingClientRect().top + scrollY - height;
-  chapterTravel = Math.max(0, track.offsetHeight - story.offsetHeight);
+function screenHeight() {
+  return Math.max(1, innerHeight - headerHeight());
+}
+function update() {
+  const top = track.getBoundingClientRect().top - headerHeight();
+  const travel = track.offsetHeight - story.offsetHeight;
+  const progress = travel > 0 ? Math.max(0, Math.min(1, -top / travel)) : 0;
+  show(Math.min(2, Math.floor(progress * chapters.length)));
+}
+function size() {
+  document.documentElement.style.setProperty('--header-height', headerHeight() + 'px');
+  story.style.removeProperty('--scene-height');
+  const needed = Math.max(screenHeight(), story.scrollHeight);
+  story.style.setProperty('--scene-height', needed + 'px');
+  track.style.height = (needed + screenHeight() * 2) + 'px';
   update();
 }
-
-function queueStoryUpdate() {
-  if (scrollFrame) return;
-  scrollFrame = requestAnimationFrame(() => {
-    scrollFrame = 0;
-    update();
-  });
-}
-
 function move(next) {
   const progress = [0.08, 0.5, 0.9][next];
-  scrollTo({top: chapterStart + chapterTravel * progress, behavior: 'instant'});
+  const top = track.getBoundingClientRect().top + scrollY - headerHeight();
+  const travel = track.offsetHeight - story.offsetHeight;
+  scrollTo({top: top + travel * progress, behavior: 'instant'});
   update();
 }
 for (const button of dots) {
@@ -204,10 +195,10 @@ function alignChapterDots() {
 const captionResize = new ResizeObserver(alignChapterDots);
 captionResize.observe(title);
 captionResize.observe(description);
-addEventListener('scroll', queueStoryUpdate, {passive: true});
-const storyResize = new ResizeObserver(measureStory);
+addEventListener('scroll', update, {passive: true});
+addEventListener('resize', size);
+const storyResize = new ResizeObserver(size);
 storyResize.observe(header);
-storyResize.observe(opening);
-storyResize.observe(track);
-storyResize.observe(story);
-measureStory();
+storyResize.observe(story.querySelector('.intro'));
+document.fonts.ready.then(size);
+size();
