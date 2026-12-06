@@ -101,7 +101,7 @@ const chapters = [
 ];
 const story = document.querySelector('.editorial-story');
 const track = document.querySelector('.story-scroll');
-const image = document.querySelector('#chapter-image');
+let image = document.querySelector('#chapter-image');
 const title = document.querySelector('#chapter-title');
 const description = document.querySelector('#chapter-description');
 const icon = document.querySelector('#chapter-icon');
@@ -113,26 +113,45 @@ function chapterPhoto(index) {
   return index === 2 ? '/krapa/refinery-bullion.jpeg' : '/krapa/story-' + index + '-desktop.webp';
 }
 
-for (const index of chapters.keys()) {
+const preparedPhotos = chapters.map((chapter, index) => {
   const photo = new Image();
   photo.src = chapterPhoto(index);
-}
+  photo.alt = chapter.alt;
+  const ready = photo.decode().then(() => photo);
+  ready.catch(() => {});
+  return ready;
+});
 let active = -1;
+let requestedChapter = -1;
+let chapterRequest = 0;
 function show(index) {
-  if (index===active) return;
-  active=index;
-  const chapter=chapters[index];
-  story.dataset.chapter=index;
-  image.src = chapterPhoto(index);
-  image.alt=chapter.alt;
-  title.textContent=chapter.title;
-  description.textContent=chapter.description;
-  icon.setAttribute('d', chapter.icon);
-  dots.forEach((button, i) => {
-    if (i === index) button.setAttribute('aria-current', 'true');
-    else button.removeAttribute('aria-current');
+  if (index === requestedChapter) return;
+  requestedChapter = index;
+  const request = ++chapterRequest;
+  if (index === active) return;
+  preparedPhotos[index].then(photo => {
+    if (request !== chapterRequest) return;
+    requestAnimationFrame(() => {
+      if (request !== chapterRequest) return;
+      const chapter = chapters[index];
+      photo.id = 'chapter-image';
+      image.replaceWith(photo);
+      image = photo;
+      story.dataset.chapter = index;
+      image.alt = chapter.alt;
+      title.textContent = chapter.title;
+      description.textContent = chapter.description;
+      icon.setAttribute('d', chapter.icon);
+      dots.forEach((button, i) => {
+        if (i === index) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+      });
+      active = index;
+      alignChapterDots();
+    });
+  }).catch(error => {
+    if (request === chapterRequest) console.warn('Gold Story photograph could not be prepared', chapterPhoto(index), error);
   });
-  alignChapterDots();
 }
 const header = document.querySelector('.header');
 function headerHeight() {
@@ -150,7 +169,12 @@ function update() {
   const progress = travel > 0 ? Math.max(0, Math.min(1, -top / travel)) : 0;
   show(Math.min(2, Math.floor(progress * chapters.length)));
 }
+let geometryKey = '';
 function size() {
+  const intro = story.querySelector('.intro');
+  const key = [innerWidth, headerHeight(), intro.scrollHeight, getComputedStyle(document.documentElement).fontSize].join('|');
+  if (narrow.matches && key === geometryKey) return;
+  geometryKey = key;
   document.documentElement.style.setProperty('--header-height', headerHeight() + 'px');
   story.style.removeProperty('--scene-height');
   const needed = Math.max(screenHeight(), story.scrollHeight);
