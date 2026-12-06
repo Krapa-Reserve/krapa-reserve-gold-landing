@@ -1,0 +1,50 @@
+@media(max-width:760px){
+.opening-screen{min-height:calc(100svh - var(--header-height))}
+.opening-screen .hero{min-height:320px;flex:1}
+.hero-content{padding-block:14px 12px}
+.hero h1{font-size:1.8125rem;margin-top:10px}
+.hero-copy{font-size:0.875rem;margin-top:10px}
+.hero-actions{margin-top:12px;gap:6px}
+.hero-actions .action{min-height:44px}
+.opening-screen .backing{min-height:184px}
+.backing-band{min-height:184px;padding-block:12px;gap:10px}
+.backing-band h2{margin-top:6px}
+.reserve-promise{margin-top:8px}
+.product{padding-block:14px;gap:10px;min-height:calc(100svh - var(--header-height))}
+.product h2{font-size:1.625rem;margin-top:8px}
+.product .section-intro{font-size:0.875rem;line-height:1.35;margin-top:8px}
+.product .promises{margin-top:8px;flex:none;grid-auto-rows:auto}
+.product .promises li{padding-block:7px;grid-template-columns:46px 1fr;gap:10px}
+.promises h3{font-size:0.9375rem}.promises p{font-size:0.875rem;line-height:1.3;margin-top:3px}
+.promises img{width:46px}
+.product .invitation{padding:10px 14px;margin-inline:18px}
+.invitation h3{font-size:1.125rem}.invitation p{font-size:0.875rem;margin-block:5px}
+.invitation .action{min-height:44px}
+.closing-screen{min-height:calc(100svh - var(--header-height))}
+.ecosystem{padding-block:14px}
+.ecosystem h2{font-size:1.5rem}
+.ecosystem .section-intro{font-size:0.875rem;margin-top:8px}
+.ecosystem-roles{margin-top:8px}
+.ecosystem-roles li,.ecosystem-roles li+li{padding-block:6px}
+.ecosystem-roles h3{font-size:0.875rem}
+.ecosystem-roles p{font-size:0.875rem;line-height:1.3}
+.ecosystem-roles span{font-size:0.75rem}
+.footer-inner{padding-top:10px}
+.footer-brand{margin-bottom:8px}
+.footer-brand .logo img{width:82px}
+.footer-base{margin-top:8px;padding-block:8px}
+.footer-base p{font-size:0.75rem}
+.footer-base ul{gap:0;display:flex;flex-wrap:wrap}
+.footer-base button{min-height:44px;font-size:0.75rem;padding-inline:5px}
+.compact-links{display:flex;flex-wrap:wrap;gap:0 16px}
+.compact-links a,.compact-links button{min-height:44px;display:inline-flex;align-items:center;font-size:0.875rem}
+}
+@media(max-width:760px){
+.product .promises li{padding-block:4px}
+.product .invitation p{display:none}
+.product .invitation{display:flex;align-items:center;gap:10px}
+.product .invitation h3{font-size:1.0625rem;flex:1}
+.product .invitation .action{font-size:0.8125rem;padding-inline:12px}
+.ecosystem{padding-block:10px}
+}
+
