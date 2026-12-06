@@ -71,7 +71,7 @@ for (const button of document.querySelectorAll('[data-review]')) {
 }
 dialog.addEventListener('close', () => returnFocus?.focus({ preventScroll: true }));
 
-document.querySelector('#signup').addEventListener('submit', event => {
+document.querySelector('#signup')?.addEventListener('submit', event => {
   event.preventDefault();
   const trigger = event.submitter ?? document.querySelector('#email');
   event.currentTarget.reset();
@@ -139,6 +139,9 @@ function headerHeight() {
   return header.getBoundingClientRect().height;
 }
 function screenHeight() {
+  if (narrow.matches) {
+    return Math.max(1, parseFloat(getComputedStyle(story).minHeight));
+  }
   return Math.max(1, innerHeight - headerHeight());
 }
 function update() {
@@ -201,4 +204,5 @@ const storyResize = new ResizeObserver(size);
 storyResize.observe(header);
 storyResize.observe(story.querySelector('.intro'));
 document.fonts.ready.then(size);
+addEventListener('load', size, { once: true });
 size();
